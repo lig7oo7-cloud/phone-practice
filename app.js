@@ -115,7 +115,7 @@
     var h = '<div class="page">' +
       '<div class="hello">오늘도 반가워요 🌷</div><div class="note">' + (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + "일월화수목금토"[now.getDay()] + "요일</div>" +
       '<div class="streak-box"><span class="chip">🔥 연속 ' + streakNow() + '일째</span><span class="chip">⭐ 별 ' + prog.stars + "개</span></div>" +
-      '<div class="section-title">오늘의 놀이</div><div class="note">하나씩 눌러서 해 보세요. 다 하면 도장을 찍어 드려요.</div>';
+      installBox() + '<div class="section-title">오늘의 놀이</div><div class="note">하나씩 눌러서 해 보세요. 다 하면 도장을 찍어 드려요.</div>';
     list.forEach(function (m) {
       var ok = d.m.indexOf(m.id) >= 0;
       h += '<button class="big-btn' + (ok ? " done" : "") + '" data-go="#/m/' + m.id + '/daily"><span class="ico">' + m.icon + "</span><span>" + m.title + '<span class="sub">' + m.sub + '</span></span><span class="check">' + (ok ? "✅" : "") + "</span></button>";
@@ -127,7 +127,6 @@
       '<button class="big-btn" data-go="#/vs"><span class="ico">🤔</span><span>카톡일까? 문자일까?<span class="sub">둘을 구별하는 놀이</span></span>' + (d.vs ? '<span class="check">✅</span>' : "") + "</button>" +
       '<button class="big-btn" data-go="#/quiz"><span class="ico">📝</span><span>폰 낱말 퀴즈<span class="sub">로그인·캡처 같은 말 익히기</span></span></button>' +
       '<button class="big-btn" id="voiceBtn"><span class="ico">' + (prog.voice ? "🔊" : "🔇") + "</span><span>말로 안내하기: " + (prog.voice ? "켜짐" : "꺼짐") + '<span class="sub">누르면 ' + (prog.voice ? "꺼져요" : "켜져요") + "</span></span></button>" +
-      installBox() +
       '<p class="note">※ 이 화면은 연습용 가짜 폰이에요. 아무거나 눌러도 진짜 폰에는 아무 일도 생기지 않아요.</p></div>';
     app.innerHTML = h;
     var ib = $("#installBtn");
