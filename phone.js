@@ -371,8 +371,37 @@
     return '<div class="convo">' + sb(false, st) +
       '<div class="appbar cvbar"><button class="ib" data-t="cv-back">' + I.back + '</button><span class="title">' + esc(st.to || "아들") + "<small>" + fmtNum(st.toNum || "01012345678") + '</small></span><span class="ib">' + I.phone.replace('fill="#fff"', 'fill="currentColor"') + '</span><span class="ib">' + I.dots + "</span></div>" +
       '<div class="msgs"><div class="mdate">' + nowDate() + "</div>" + msgs + "</div>" +
-      '<div class="inbar"><button class="plus" data-t="cv-plus">' + I.plus + '</button><button class="box' + (st.msgText ? " filled" : "") + '" data-t="box">' + (st.msgText ? esc(st.msgText) : "메시지 입력") + '</button><button class="send' + (st.msgText ? " on" : "") + '" data-t="send">' + I.send + "<small>SMS</small></button></div>" +
+      (st.attach ? '<div class="attprev">' + pic(st.attach) + '<span class="attx">✕</span></div>' : "") +
+      '<div class="inbar"><button class="plus' + (st.attPanel ? " open" : "") + '" data-t="cv-plus">' + I.plus + '</button><button class="box' + (st.msgText ? " filled" : "") + '" data-t="box">' + (st.msgText ? esc(st.msgText) : "메시지 입력") + '</button><button class="send' + (st.msgText || st.attach ? " on" : "") + '" data-t="send">' + I.send + "<small>" + (st.attach ? "MMS" : "SMS") + "</small></button></div>" +
+      (st.attPanel ? attPanel() : "") +
       overlays(st) + "</div>";
+  };
+
+  // 입력창 왼쪽 + 를 누르면 아래에 나오는 첨부 창
+  function attPanel() {
+    var items = [
+      ["at-gallery", "갤러리", "#f0f6ff", "#2b7ff6", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="m4 17.5 5-5 4 4 2.5-2.5 4.5 4.5"/></svg>'],
+      ["at-cam", "카메라", "#f2f2f2", "#444", I.cam],
+      ["at-rec", "음성 녹음", "#fff1ec", "#e8603c", I.rec],
+      ["at-loc", "위치", "#eefaf1", "#1fa152", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-6.5-6.6-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>'],
+      ["at-contact", "연락처", "#f4effd", "#7a55d6", I.book],
+      ["at-cal", "일정", "#fff7e6", "#e39a12", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>']
+    ];
+    return '<div class="attpanel">' + items.map(function (x) {
+      return '<button class="att" data-t="' + x[0] + '"><span class="atc" style="background:' + x[2] + ";color:" + x[3] + '">' + x[4] + "</span><span>" + x[1] + "</span></button>";
+    }).join("") + "</div>";
+  }
+
+  // 메시지에서 갤러리를 고르면 나오는 사진 고르기 화면
+  S.msgpick = function (st) {
+    navTone = "light";
+    var sel = st.pickSel;
+    return '<div class="galapp mpick">' + sb(false, st) +
+      '<div class="appbar"><button class="ib" data-t="mp-back">' + I.back + '</button><span class="title">' + (sel != null ? "1개 선택됨" : "항목 선택") + "</span></div>" +
+      '<div class="gdate">오늘</div><div class="gal-grid">' + [1, 2, 3, 4, 5, 2, 3, 4, 5, 3, 2, 4].map(function (n, i) {
+        return '<button class="pic p' + n + (sel === i ? " sel" : "") + '" data-t="mp-' + i + '">' + (n === 1 ? '<span class="tree"></span>' : "") + '<span class="chk">' + (sel === i ? "✓" : "") + "</span></button>";
+      }).join("") + "</div>" +
+      '<div class="mpbar"><button class="mpdone' + (sel != null ? " on" : "") + '" data-t="mp-done">완료</button></div>' + overlays(st) + "</div>";
   };
 
   // ---- 카메라·갤러리 ----

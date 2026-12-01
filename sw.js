@@ -1,5 +1,5 @@
 /* 오프라인 캐시. 파일을 바꾸면 VERSION 숫자를 올리세요. */
-var VERSION = "phone-practice-v3";
+var VERSION = "phone-practice-v4";
 var FILES = ["./", "index.html", "style.css", "phone.js", "missions.js", "quiz-data.js", "quiz.js", "app.js",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 

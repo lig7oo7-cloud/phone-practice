@@ -17,26 +17,7 @@
 
   var M = [
     {
-      id: "call", no: 1, icon: "📞", title: "전화 걸기", sub: "번호를 눌러 아들에게 전화해요",
-      steps: [
-        { scr: "home", set: { dial: "" }, t: "app-phone", say: "<b>초록색 전화</b>(수화기 그림)를 눌러 보세요.", tip: "화면 맨 아래 줄, 왼쪽 첫째예요." },
-        { scr: "dialer", type: "type", keys: "01012345678", into: "dial", t: "k-", say: "아들 번호 <b>010-1234-5678</b>을 차례로 눌러 보세요.", tip: "잘못 눌러도 괜찮아요. 알맞은 숫자만 들어가요." },
-        { scr: "dialer", t: "call", say: "번호를 다 눌렀어요. 숫자 아래 <b>초록색 동그라미</b>를 누르면 전화가 걸려요.",
-          after: function (st) { st.callee = { name: "아들", num: "01012345678" }; } },
-        { scr: "calling", set: { callState: "통화 중 00:15" }, t: "end", say: "아들과 이야기를 다 했으면 <b>빨간 동그라미</b>를 눌러 끊어요.", tip: "빨간색 = 끊기, 초록색 = 걸기·받기", wait: 900,
-          after: function (st) { st.callState = "통화 끝"; } }
-      ]
-    },
-    {
-      id: "answer", no: 1, icon: "📲", title: "전화 받기", sub: "걸려 온 전화를 받고 끊어요",
-      steps: [
-        { scr: "incoming", type: "swipe", dir: "right", t: "answer", say: "딸에게서 전화가 왔어요! 왼쪽 <b>초록색 동그라미</b>를 손가락으로 누른 채 <b>오른쪽으로 쭉</b> 밀어 보세요.", tip: "안 받으려면 오른쪽 빨간 동그라미를 왼쪽으로 밀어요." },
-        { scr: "calling", set: { callee: { name: "딸", num: "01087654321" }, callState: "통화 중 00:03" }, t: "end", say: "전화를 받았어요. 이야기를 다 하면 <b>빨간 동그라미</b>를 눌러 끊어요.", wait: 900,
-          after: function (st) { st.callState = "통화 끝"; } }
-      ]
-    },
-    {
-      id: "contact", no: 2, icon: "📒", title: "전화번호 저장하기", sub: "새 번호를 연락처에 넣어요",
+      id: "contact", no: 1, icon: "📒", title: "전화번호 저장하기", sub: "새 번호를 연락처에 넣어요",
       steps: [
         { scr: "home", t: "app-contacts", say: "빨간 바탕에 하얀 사람 모양 <b>연락처</b>를 눌러요.", tip: "진짜 폰 첫 화면에 없으면, 화면을 아래에서 위로 쓸어 올려 '앱스 화면'에서 찾아요." },
         { scr: "contacts", t: "c-add", say: "새 번호를 넣으려면 오른쪽 위의 <b>＋(더하기)</b>를 눌러요." },
@@ -49,19 +30,23 @@
       ]
     },
     {
-      id: "sms", no: 3, icon: "✉️", title: "문자 보내기", sub: "메시지 앱으로 아들에게 문자",
+      id: "smsphoto", no: 2, icon: "✉️", title: "문자로 사진 보내기", sub: "메시지 앱에서 ＋ 눌러 사진 보내기",
       steps: [
-        { scr: "home", t: "app-msg", say: "파란 바탕에 하얀 말풍선(점 세 개) <b>메시지</b>를 눌러요.", tip: "맨 아래 줄 왼쪽 둘째예요. 노란 카카오톡과 달라요." },
-        { scr: "msglist", t: "compose", say: "새 문자를 쓰려면 오른쪽 아래 <b>파란 동그라미</b>(말풍선에 ＋)를 눌러요." },
-        { scr: "pickto", t: "to-son", say: "받는 사람 <b>아들</b>을 눌러요.", after: function (st) { st.to = "아들"; st.toNum = "01012345678"; st.msgs = [{ me: false, text: "엄마 저녁 드셨어요?" }]; } },
-        { scr: "convo", t: "box", say: "아래 <b>메시지 입력</b> 칸을 눌러요." },
-        { scr: "convo", set: { kbd: "chips", chips: ["사랑해", "밥 먹었니?", "고마워"] }, t: "chip-1", say: "자판이 나왔어요. <b>밥 먹었니?</b>를 눌러요.", after: function (st) { st.msgText = "밥 먹었니?"; st.kbd = null; } },
-        { scr: "convo", t: "send", say: "오른쪽 <b>보내기</b>(종이비행기, 아래에 SMS) 단추를 눌러요.", wait: 1200,
-          after: function (st) { st.msgs.push({ me: true, text: st.msgText }); st.msgText = ""; } }
+        { scr: "home", set: { attPanel: false, attach: null, pickSel: null }, t: "app-msg", say: "파란 바탕에 하얀 말풍선 <b>메시지</b>를 눌러요.", tip: "맨 아래 줄 왼쪽 둘째예요. 노란 카카오톡과 달라요." },
+        { scr: "msglist", t: "th-0", say: "사진을 보낼 사람과의 대화, 맨 위 <b>아들</b>을 눌러요.", tip: "처음 보내는 사람이면 오른쪽 아래 파란 동그라미(말풍선에 ＋)로 새 대화를 열어요.",
+          after: function (st) { st.to = "아들"; st.toNum = "01012345678"; st.msgs = [{ me: false, text: "엄마 사진 한 장 보내 주세요" }]; } },
+        { scr: "convo", t: "cv-plus", say: "아래 <b>메시지 입력</b> 칸 <b>왼쪽</b>의 <b>＋(더하기)</b>를 눌러요.", after: function (st) { st.attPanel = true; } },
+        { scr: "convo", t: "at-gallery", say: "아래에 여러 단추가 나왔어요. 파란 사진 그림 <b>갤러리</b>를 눌러요.", tip: "폰마다 아래에 최근 사진이 바로 보이기도 해요. 그럴 땐 사진을 바로 눌러도 돼요.",
+          after: function (st) { st.attPanel = false; st.pickSel = null; } },
+        { scr: "msgpick", t: "mp-0", say: "사진들이 나왔어요. 보낼 사진(맨 앞 <b>나무 사진</b>)을 눌러요.", tip: "누르면 파란 ✓ 표시가 생겨요. 다시 누르면 빠져요.", after: function (st) { st.pickSel = 0; } },
+        { scr: "msgpick", t: "mp-done", say: "파란 ✓ 가 생겼지요? 맨 아래 <b>완료</b>를 눌러요.", after: function (st) { st.attach = 1; st.pickSel = null; } },
+        { scr: "convo", t: "send", say: "입력 칸 위에 사진이 붙었어요. 오른쪽 <b>보내기</b>(종이비행기)를 눌러요.", tip: "사진을 붙이면 아래 글씨가 SMS에서 <b>MMS</b>로 바뀌어요. 사진 문자라는 뜻이에요.", wait: 1200,
+          after: function (st) { st.msgs.push({ me: true, img: st.attach }); st.attach = null; } },
+        { scr: "convo", type: "info", say: "사진이 아들에게 갔어요! 대화창 오른쪽에 <b>보낸 사진</b>이 보이지요?" }
       ]
     },
     {
-      id: "photo", no: 4, icon: "📷", title: "사진 찍고 보기", sub: "찰칵 찍고 갤러리에서 봐요",
+      id: "photo", no: 3, icon: "📷", title: "사진 찍고 보기", sub: "찰칵 찍고 갤러리에서 봐요",
       steps: [
         { scr: "home", set: { photos: 0 }, t: "app-cam", say: "회색 바탕에 검은 렌즈 <b>카메라</b>를 눌러요.", tip: "맨 아래 줄 오른쪽 끝이에요." },
         { scr: "cam", t: "shutter", say: "가운데 <b>하얀 큰 동그라미</b>를 누르면 찰칵! 사진이 찍혀요.", wait: 700,
@@ -74,19 +59,19 @@
       ]
     },
     {
-      id: "sendphoto", no: 5, icon: "🖼️", title: "사진 보내기", sub: "갤러리 사진을 카톡·문자로",
+      id: "sendphoto", no: 4, icon: "🖼️", title: "카톡으로 사진 보내기", sub: "갤러리에서 공유 눌러 카톡으로",
       steps: [
         { scr: "home", set: { photos: 1 }, t: "app-gallery", say: "분홍·주황 바탕 하얀 꽃 <b>갤러리</b>를 눌러요." },
         { scr: "gallery", t: "g-0", say: "보낼 사진(맨 앞 사진)을 눌러요." },
         { scr: "viewer", set: { viewPic: 1 }, t: "share", say: "아래 줄 셋째 <b>공유</b>(점 세 개가 선으로 이어진 그림)를 눌러요.", tip: "공유 = 남에게 보내기. 사진을 한 번 톡 누르면 아래 단추들이 나와요." },
-        { scr: "viewer", set: { sheet: true }, t: "sh-kakao", say: "보낼 곳을 고르는 창이 나왔어요. 노란 <b>카카오톡</b>을 눌러요.", tip: "문자로 보내려면 여기서 파란 '메시지'를 고르면 돼요." },
+        { scr: "viewer", set: { sheet: true }, t: "sh-kakao", say: "보낼 곳을 고르는 창이 나왔어요. 노란 <b>카카오톡</b>을 눌러요.", tip: "문자로 보내는 방법은 '문자로 사진 보내기' 연습에 따로 있어요." },
         { scr: "kkpick", set: { sheet: false, kkSel: null }, t: "kp-daughter", say: "보낼 사람 <b>딸</b>을 눌러요.", after: function (st) { st.kkSel = "daughter"; } },
         { scr: "kkpick", t: "kp-ok", say: "위쪽 오른쪽 <b>확인</b>을 눌러요.", after: function (st) { st.kkWho = "딸"; st.kmsgs = [{ me: false, text: "엄마 사진 보내 주세요" }, { me: true, img: 1 }]; } },
-        { scr: "kkroom", type: "info", say: "사진이 딸에게 갔어요! 문자로 보낼 때도 순서는 똑같아요: <b>갤러리 → 사진 → 공유 → 메시지</b>." }
+        { scr: "kkroom", type: "info", say: "사진이 딸에게 갔어요! 기억하세요: <b>갤러리 → 사진 → 공유 → 카카오톡</b>." }
       ]
     },
     {
-      id: "kakao", no: 6, icon: "💛", title: "카카오톡 보내기", sub: "노란 카톡으로 딸에게",
+      id: "kakao", no: 5, icon: "💛", title: "카카오톡 보내기", sub: "노란 카톡으로 딸에게",
       steps: [
         { scr: "home", t: "app-kakao", say: "<b>노란색 카카오톡</b>(갈색 말풍선에 TALK)을 눌러요.", tip: "카톡은 노란 앱, 문자는 파란 앱이에요." },
         { scr: "kkfriends", t: "kf-daughter", say: "친구 목록에서 <b>딸</b>을 눌러요." },
@@ -99,7 +84,7 @@
       ]
     },
     {
-      id: "kkadd", no: 7, icon: "🤝", title: "카톡 친구 추가", sub: "전화번호로 친구 넣기",
+      id: "kkadd", no: 6, icon: "🤝", title: "카톡 친구 추가", sub: "전화번호로 친구 넣기",
       steps: [
         { scr: "home", t: "app-kakao", say: "<b>노란색 카카오톡</b>(TALK)을 눌러요." },
         { scr: "kkfriends", t: "kk-add", say: "위쪽 오른쪽 <b>사람 옆에 ＋</b> 모양(친구 추가)을 눌러요. 돋보기 바로 옆이에요." },
@@ -113,7 +98,7 @@
       ]
     },
     {
-      id: "gmail", no: 8, icon: "📧", title: "메일 보내기", sub: "Gmail(지메일)로 편지 쓰기",
+      id: "gmail", no: 7, icon: "📧", title: "메일 보내기", sub: "Gmail(지메일)로 편지 쓰기",
       steps: [
         { scr: "home", t: "app-gmail", say: "하얀 바탕에 색깔 M자 <b>Gmail</b>(지메일, 전자 편지)을 눌러요.", tip: "진짜 폰에서는 'Google' 폴더 안에 들어 있을 수도 있어요." },
         { scr: "gminbox", t: "compose", say: "오른쪽 아래 하늘색 <b>편지쓰기</b>를 눌러요." },
@@ -128,7 +113,7 @@
       ]
     },
     {
-      id: "capture", no: 9, icon: "📸", title: "화면 캡처", sub: "지금 화면을 사진으로 찍기",
+      id: "capture", no: 8, icon: "📸", title: "화면 캡처", sub: "지금 화면을 사진으로 찍기",
       steps: [
         { scr: "home", type: "info", say: "<b>캡처</b>(화면 찍기)는 지금 폰에 보이는 화면을 그대로 사진으로 남기는 거예요.", tip: "카톡 내용·주소 같은 걸 남길 때 좋아요." },
         { scr: "home", type: "combo", t: ["hw-power", "hw-vdown"], say: "폰 <b>오른쪽 옆면</b>의 <b>전원 단추</b>와 <b>소리 줄이기(－) 단추</b>를 <b>동시에</b> 짧게 눌러요.", tip: "이 연습 폰에서는 하나 누르고 2초 안에 다른 하나를 눌러도 돼요.", wait: 1500,
@@ -140,7 +125,7 @@
       ]
     },
     {
-      id: "font", no: 10, icon: "🔠", title: "글씨 크게 하기", sub: "설정에서 글자 키우기",
+      id: "font", no: 9, icon: "🔠", title: "글씨 크게 하기", sub: "설정에서 글자 키우기",
       steps: [
         { scr: "home", set: { font: 3 }, t: "app-settings", say: "검은 바탕에 회색 톱니바퀴 <b>설정</b>을 눌러요.", tip: "진짜 폰 첫 화면에 없으면 화면을 위로 쓸어 올려 앱스 화면에서 찾아요." },
         { scr: "settings", t: "s-display", say: "조금 아래 초록 해 모양 <b>디스플레이</b>(화면)를 눌러요." },
@@ -173,7 +158,7 @@
       ]
     },
     {
-      id: "nav", no: 11, icon: "🏠", title: "뒤로·홈·앱 닫기", sub: "아래 단추 세 개 익히기",
+      id: "nav", no: 12, icon: "🏠", title: "뒤로·홈·앱 닫기", sub: "아래 단추 세 개 익히기",
       steps: [
         { scr: "home", set: { page: "", closed: false }, t: "app-internet", say: "맨 아래 줄 셋째, 파랑·보라 바탕에 하얀 행성 <b>인터넷</b>을 눌러요." },
         { scr: "browser", t: "link-weather", say: "<b>오늘 날씨 보기</b>를 눌러요.", after: function (st) { st.page = "weather"; } },
